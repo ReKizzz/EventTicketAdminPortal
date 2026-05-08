@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { RxDashboard } from "react-icons/rx";
 import { MdOutlineAdminPanelSettings } from "react-icons/md";
-import { LuUsers } from "react-icons/lu";
+import { LuCalendar, LuTag, LuUsers } from "react-icons/lu";
 import type { PermissionName } from "@/ability/permissions";
 
 export type NavItem = {
@@ -9,6 +9,8 @@ export type NavItem = {
   title: string;
   icon: ReactNode;
   isParent: boolean;
+  /** Uppercase muted label above this item (shared with consecutive items that use the same value) */
+  section?: string;
   /** If set, drawer link is hidden unless CASL allows `execute` on this permission */
   requiredPermission?: PermissionName;
 };
@@ -19,6 +21,20 @@ export const navigationlists: NavItem[] = [
     title: "Dashboard",
     icon: <RxDashboard />,
     isParent: false,
+  },
+  {
+    segment: "events",
+    title: "Events",
+    icon: <LuCalendar />,
+    isParent: false,
+    section: "Event Management",
+  },
+  {
+    segment: "tags",
+    title: "Tags",
+    icon: <LuTag />,
+    isParent: false,
+    section: "Event Management",
   },
   {
     segment: "admin",

@@ -1,6 +1,9 @@
 export const paths = {
   dashboard: "/dashboard",
 
+  events: "/events",
+  tags: "/tags",
+
   authLogin: "/auth/login",
   authLogout: "/auth/logout",
 

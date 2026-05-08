@@ -63,11 +63,38 @@ const config = defineConfig({
         layoutSidebarToggleIconFg: {
           value: { _light: "#64748b", _dark: "#94a3b8" },
         },
+        eventsSegmentTrackBg: {
+          value: { _light: "#EEF2FF", _dark: "#312e81" },
+        },
+        eventsSegmentIndicatorBg: {
+          value: { _light: "#ffffff", _dark: "#1e293b" },
+        },
+        eventsSegmentActiveLabel: {
+          value: { _light: "#3730A3", _dark: "#a5b4fc" },
+        },
+        eventsSegmentInactiveLabel: {
+          value: { _light: "#4B5563", _dark: "#94a3b8" },
+        },
+        grosscolor: {
+          value: { _light: "#006591", _dark: "#10B981" },
+        },
+        grossBgColor: {
+          value: { _light: "#39B8FD1A", _dark: "#10B981" },
+        },
+        upComingPeakBg: {
+          value: { _light: "#4648D4", _dark: "#a5b4fc" },
+        },
+        upComingPeakActiveCount: {
+          value: { _light: "#6063EE", _dark: "#ffffff" },
+        },
         fg: {
-          value: { _light: "#4A70A9", _dark: "#f7fafc" },
+          value: { _light: "#000000", _dark: "#f7fafc" },
         },
         primary: {
-          value: { _light: "#8FABD4", _dark: "#63b3ed" },
+          value: { _light: "#3730A3", _dark: "#63b3ed" },
+        },
+        secondary: {
+          value: { _light: "#F2F3FF", _dark: "#63b3ed" },
         },
       },
     },

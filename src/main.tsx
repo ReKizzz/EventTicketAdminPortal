@@ -16,7 +16,11 @@ const queryClient = new QueryClient();
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
+      <ThemeProvider
+        defaultTheme="light"
+        enableSystem={false}
+        forcedTheme="light"
+      >
         <Provider store={stores}>
           <AppAbilityProvider>
             <Toaster />

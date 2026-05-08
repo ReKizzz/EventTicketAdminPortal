@@ -1,11 +1,9 @@
-import DarkModeToggle from "@/components/DarkModeToggle";
 import {
   CloseButton,
   Drawer,
   Portal,
   Box,
   Stack,
-  For,
   Text,
   Flex,
   Image,
@@ -13,7 +11,7 @@ import {
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 import { navigationlists, type NavItem } from "../defaultPaths";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import Logout from "@/components/Logout";
 import Account from "@/components/Account";
 import { useAppAbility } from "@/ability/AppAbilityProvider";
@@ -38,12 +36,12 @@ function NavItemRow(props: {
   return (
     <Box
       as="button"
-      type="button"
       border="none"
       w={compact ? "full" : undefined}
       textAlign={compact ? "center" : "start"}
       mx={compact ? "8px" : "12px"}
-      px={compact ? "0" : "14px"}
+      pl={compact ? "0" : "14px"}
+      pr={compact ? "0" : active ? "22px" : "14px"}
       py={compact ? "10px" : "12px"}
       cursor="pointer"
       display="flex"
@@ -52,19 +50,93 @@ function NavItemRow(props: {
       gap={compact ? "0" : "10px"}
       borderRadius="8px"
       bg={active ? "layoutNavActiveBg" : "transparent"}
-      color={active ? "layoutNavActiveFg" : "layoutNavFg"}
+      color={active ? "layoutNavActiveFg" : "layoutSidebarToggleIconFg"}
       fontWeight={active ? "semibold" : "medium"}
       transition="background 0.15s ease"
+      position="relative"
+      overflow="hidden"
       title={compact ? item.title : undefined}
       aria-label={item.title}
+      aria-current={active ? "page" : undefined}
       _hover={{
         bg: active ? "layoutNavActiveBg" : "layoutNavHoverBg",
       }}
       onClick={() => onNavigate(item.segment)}
     >
-      <Box opacity={active ? 1 : 0.85}>{item.icon}</Box>
-      {!compact && <Text fontSize="15px">{item.title}</Text>}
+      {active && !compact ? (
+        <Box
+          position="absolute"
+          right="10px"
+          top="50%"
+          transform="translateY(-50%)"
+          w="3px"
+          h="60%"
+          maxH="26px"
+          minH="18px"
+          borderRadius="full"
+          bg="layoutNavActiveFg"
+          aria-hidden
+        />
+      ) : null}
+      <Box opacity={active ? 1 : 1}>{item.icon}</Box>
+      {!compact && (
+        <Text fontSize="15px" flex={1} textAlign="start">
+          {item.title}
+        </Text>
+      )}
     </Box>
+  );
+}
+
+function NavigationNavStack(props: {
+  items: NavItem[];
+  pathname: string;
+  onNavigate: (segment: string) => void;
+  compact?: boolean;
+}) {
+  const { items, pathname, onNavigate, compact = false } = props;
+
+  let lastSectionHeader: string | undefined;
+
+  return (
+    <Stack gap="4px">
+      {items.map((item, index) => {
+        const showSectionHeader =
+          !compact &&
+          item.section != null &&
+          item.section !== lastSectionHeader;
+
+        if (showSectionHeader && item.section != null) {
+          lastSectionHeader = item.section;
+        }
+
+        return (
+          <Fragment key={item.segment}>
+            {showSectionHeader ? (
+              <Text
+                px="26px"
+                pt={index === 0 ? "0" : "14px"}
+                pb="8px"
+                fontSize="10px"
+                fontWeight="semibold"
+                lineHeight="1.25"
+                letterSpacing="0.06em"
+                color="layoutHeaderMutedFg"
+                textTransform="uppercase"
+              >
+                {item.section}
+              </Text>
+            ) : null}
+            <NavItemRow
+              item={item}
+              pathname={pathname}
+              onNavigate={onNavigate}
+              compact={compact}
+            />
+          </Fragment>
+        );
+      })}
+    </Stack>
   );
 }
 
@@ -175,19 +247,12 @@ const BrandLayout = () => {
           </Flex>
         )}
 
-        <Stack gap="4px">
-          <For each={visibleNav}>
-            {(item, index) => (
-              <NavItemRow
-                key={index}
-                item={item}
-                pathname={location.pathname}
-                onNavigate={handleNavigation}
-                compact={sidebarCollapsed}
-              />
-            )}
-          </For>
-        </Stack>
+        <NavigationNavStack
+          items={visibleNav}
+          pathname={location.pathname}
+          onNavigate={handleNavigation}
+          compact={sidebarCollapsed}
+        />
       </Flex>
 
       <Flex direction="column" flex="1" minW={0}>
@@ -245,18 +310,11 @@ const BrandLayout = () => {
                       </Flex>
                     </Drawer.Header>
                     <Drawer.Body p="8px">
-                      <Stack gap="4px">
-                        <For each={visibleNav}>
-                          {(item, index) => (
-                            <NavItemRow
-                              key={index}
-                              item={item}
-                              pathname={location.pathname}
-                              onNavigate={handleNavigation}
-                            />
-                          )}
-                        </For>
-                      </Stack>
+                      <NavigationNavStack
+                        items={visibleNav}
+                        pathname={location.pathname}
+                        onNavigate={handleNavigation}
+                      />
                     </Drawer.Body>
                     <Drawer.CloseTrigger asChild>
                       <CloseButton size="sm" aria-label="Close menu" />
@@ -271,7 +329,6 @@ const BrandLayout = () => {
 
           <Flex align="center" gap="10px">
             <Account />
-            <DarkModeToggle />
             <Logout />
           </Flex>
         </Flex>
