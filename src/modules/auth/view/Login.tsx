@@ -230,7 +230,7 @@ const Login = () => {
                 color="#25165b"
                 textTransform="uppercase"
               >
-                Host Portal
+                Admin Portal
               </Text>
             </Flex>
 
@@ -300,7 +300,7 @@ const Login = () => {
                     startElement={<Icon as={LuLock} {...iconInInputProps} />}
                     {...inputStyles}
                   />
-                  <Flex justify="flex-end">
+                  {/* <Flex justify="flex-end">
                     <Link
                       href="#"
                       fontFamily={fontPoppins}
@@ -311,7 +311,7 @@ const Login = () => {
                     >
                       Forgot password?
                     </Link>
-                  </Flex>
+                  </Flex> */}
                 </Stack>
                 {errors.password && (
                   <Field.ErrorText mt={1}>{errors.password}</Field.ErrorText>

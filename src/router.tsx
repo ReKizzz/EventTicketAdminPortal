@@ -6,21 +6,13 @@ import BlankTemplate from "./layouts/pages/BlankTemplate";
 import { DashboardRoute } from "./modules/dashboard/dashboard.route";
 import { AdminRoute } from "./modules/admin/admin.route";
 import { UserRoute } from "./modules/user/user.route";
-import { EventsRoute } from "./modules/events/events.route";
-import { TagsRoute } from "./modules/tags/tags.route";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     element: <DefaultLayout />,
     errorElement: <NotFound />,
-    children: [
-      ...DashboardRoute,
-      ...EventsRoute,
-      ...TagsRoute,
-      ...AdminRoute,
-      ...UserRoute,
-    ],
+    children: [...DashboardRoute, ...AdminRoute, ...UserRoute],
   },
   {
     path: "auth",

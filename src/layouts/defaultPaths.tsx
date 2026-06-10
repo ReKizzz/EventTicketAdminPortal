@@ -22,20 +22,7 @@ export const navigationlists: NavItem[] = [
     icon: <RxDashboard />,
     isParent: false,
   },
-  {
-    segment: "events",
-    title: "Events",
-    icon: <LuCalendar />,
-    isParent: false,
-    section: "Event Management",
-  },
-  {
-    segment: "tags",
-    title: "Tags",
-    icon: <LuTag />,
-    isParent: false,
-    section: "Event Management",
-  },
+
   {
     segment: "admin",
     title: "Admin",
